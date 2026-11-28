@@ -1,5 +1,7 @@
 # LINK realtime messaging
 
+[![CI](https://github.com/AlexC3105/link-realtime-messaging/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AlexC3105/link-realtime-messaging/actions/workflows/ci.yml?query=branch%3Amain)
+
 ## Overview
 
 LINK is a local real-time direct-messaging prototype. It has a Node.js, Express, Socket.IO and PostgreSQL backend
@@ -187,8 +189,9 @@ cd client && npm run e2e                            # browser workflow, 24 check
   proxy that drops responses, blocks sockets and delays refreshes. It ends with keyboard, layout and axe-core
   accessibility checks.
 
-Details are in [testing](docs/testing.md). Hosted CI is configured in `.github/workflows/ci.yml` and has not run
-yet.
+Details are in [testing](docs/testing.md). Hosted CI in `.github/workflows/ci.yml` runs the syntax check, migrations,
+backend and client tests, the production build, the browser workflow and dependency audits on GitHub-hosted Ubuntu
+runners for every push to `main` and every pull request.
 
 ## Measurable engineering results
 

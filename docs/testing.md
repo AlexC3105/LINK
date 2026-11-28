@@ -114,4 +114,4 @@ from lockfiles without lifecycle scripts.
 - **Client job:** type-checks, runs the client tests, builds the web client, runs the browser workflow with the
   runner's PostgreSQL and Chrome, and audits production dependencies.
 
-Hosted runs have not happened yet.
+Both jobs pass on GitHub-hosted Ubuntu runners. The browser workflow runs there with Chrome's sandbox enabled.
