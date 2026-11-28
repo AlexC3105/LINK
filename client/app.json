@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "LINK",
+    "slug": "link-realtime-messaging",
+    "version": "0.1.0",
+    "platforms": ["web"],
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "LINK messaging (local demo)",
+      "shortName": "LINK",
+      "backgroundColor": "#121214",
+      "themeColor": "#121214"
+    }
+  }
+}

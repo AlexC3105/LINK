@@ -1,0 +1,33 @@
+{
+  "name": "link-realtime-messaging-client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Expo Web client for the local LINK messaging backend",
+  "license": "MIT",
+  "main": "index.ts",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "expo start --web --localhost",
+    "typecheck": "tsc -p .",
+    "test": "node --test --test-timeout=20000 \"test/**/*.test.ts\"",
+    "build": "EXPO_PUBLIC_API_URL=${EXPO_PUBLIC_API_URL:-http://127.0.0.1:3001} expo export --platform web --output-dir dist",
+    "e2e": "node e2e/workflow.mjs"
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "~58.0.17",
+    "expo": "~58.1.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-web": "~0.21.4",
+    "socket.io-client": "^4.8.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "axe-core": "^4.14.1",
+    "typescript": "^7.0.2"
+  }
+}

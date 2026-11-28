@@ -1,0 +1,36 @@
+{
+  "name": "link-realtime-messaging-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local REST and WebSocket messaging backend with PostgreSQL",
+  "license": "MIT",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env.local src/index.js",
+    "setup:env": "node scripts/setup-env.js",
+    "db:local": "sh scripts/local-postgres.sh",
+    "db:migrate": "node scripts/db.js migrate",
+    "db:rollback": "node scripts/db.js rollback",
+    "check": "node scripts/check-syntax.js",
+    "test": "node --test --test-concurrency=1 --test-timeout=60000 \"test/**/*.test.js\"",
+    "test:local": "sh scripts/with-temp-postgres.sh npm test"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "express": "^4.22.3",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "joi": "^18.3.2",
+    "jsonwebtoken": "^9.0.3",
+    "knex": "^3.3.0",
+    "pg": "^8.23.1",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}
