@@ -1,5 +1,19 @@
 # LINK
 
+## Proprietary Software | Source Visible
+
+**All rights reserved.**
+
+This repository is provided solely for professional evaluation, technical review and portfolio demonstration.
+
+Source visibility does not constitute an open-source license or grant general permission to reuse the software.
+
+Copying, modification, redistribution, creation of derivative works, commercial use and deployment require prior written authorization from the copyright holder, except where permitted by applicable law, existing license rights or GitHub's Terms of Service.
+
+Third-party components remain subject to their respective licenses.
+
+See [LICENSE](LICENSE) for applicable terms.
+
 [![CI](https://github.com/AlexC3105/LINK/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AlexC3105/LINK/actions/workflows/ci.yml?query=branch%3Amain)
 
 ## Overview
@@ -251,7 +265,7 @@ See [security](docs/security.md) for the full list of controls and the dependenc
 
 ## Licensing and AI-assistance attribution
 
-This portfolio edition is released under the MIT License. See [LICENSE](LICENSE).
+This portfolio edition is proprietary software, source visible, all rights reserved. © 2026 Alexandr Climenco (AlexC3105). See [LICENSE](LICENSE). Versions up to and including commit `a879079` were published under the MIT License and remain available under those terms. The current terms apply to later versions.
 
 It is built on open-source packages under their own licences, listed in the lockfiles, including Express,
 Socket.IO, node-postgres, Knex, Expo, React and React Native Web. The browser tests use

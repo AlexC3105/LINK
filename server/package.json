@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Local REST and WebSocket messaging backend with PostgreSQL",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "main": "src/index.js",
   "engines": {
     "node": ">=22.12"

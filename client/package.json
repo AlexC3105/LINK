@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Expo Web client for the local LINK messaging backend",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "main": "index.ts",
   "engines": {
     "node": ">=22.12"
