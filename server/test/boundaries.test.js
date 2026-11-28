@@ -140,6 +140,9 @@ test('database commands show the target, refuse ambiguous or unrelated targets, 
   try {
     const url = db.url;
     const secret = new URL(url).password;
+    // Nothing that could carry a credential may be printed: no password (when the URL has one) and no connection
+    // URL with user information. CI uses a passwordless trust-auth service, so both checks are needed.
+    const leaks = (out) => (secret !== '' && out.includes(secret)) || /postgres(ql)?:\/\/[^\s]*@/.test(out);
     // A scratch server root, so the real server/.env.local (if any) is never read or changed.
     const scratch = path.join(dir, 'server');
     fs.mkdirSync(path.join(scratch, 'scripts'), { recursive: true });
@@ -151,7 +154,7 @@ test('database commands show the target, refuse ambiguous or unrelated targets, 
     const m = cmd(['migrate'], { DATABASE_URL: url });
     assert.equal(m.status, 0, m.stderr);
     assert.match(m.stdout, new RegExp(`target 127\\.0\\.0\\.1:\\d+/${db.name}`));
-    assert.equal((m.stdout + m.stderr).includes(secret), false, 'password not printed');
+    assert.equal(leaks(m.stdout + m.stderr), false, 'no password or credential URL printed');
 
     const noFlag = cmd(['rollback'], { DATABASE_URL: url });
     assert.notEqual(noFlag.status, 0);
@@ -168,7 +171,7 @@ test('database commands show the target, refuse ambiguous or unrelated targets, 
     const conflict = cmd(['rollback', '--yes'], { DATABASE_URL: other.toString().replace('/postgres', '/link_elsewhere') });
     assert.notEqual(conflict.status, 0);
     assert.match(conflict.stderr, /differs from \.env\.local/);
-    assert.equal((conflict.stdout + conflict.stderr).includes(secret), false);
+    assert.equal(leaks(conflict.stdout + conflict.stderr), false, 'no password or credential URL printed');
 
     const ok = cmd(['rollback', '--yes'], {});
     assert.equal(ok.status, 0, ok.stderr);
