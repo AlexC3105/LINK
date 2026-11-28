@@ -1,13 +1,13 @@
-# LINK realtime messaging
+# LINK
 
-[![CI](https://github.com/AlexC3105/link-realtime-messaging/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AlexC3105/link-realtime-messaging/actions/workflows/ci.yml?query=branch%3Amain)
+[![CI](https://github.com/AlexC3105/LINK/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AlexC3105/LINK/actions/workflows/ci.yml?query=branch%3Amain)
 
 ## Overview
 
-LINK is a local real-time direct-messaging prototype. It has a Node.js, Express, Socket.IO and PostgreSQL backend
-and an Expo Web client. Any number of demonstration accounts can use one server, which is meant to run inside one
-controlled local environment. Two accounts can exchange messages only after the recipient accepts a conversation
-request. Messages arrive live, with delivery and read receipts, typing indicators and presence.
+LINK (Layered Interactive Network Kit) is a local real-time direct-messaging prototype. It has a Node.js, Express,
+Socket.IO and PostgreSQL backend and an Expo Web client. Any number of demonstration accounts can use one server,
+which is meant to run inside one controlled local environment. Two accounts can exchange messages only after the
+recipient accepts a conversation request. Messages arrive live, with delivery and read receipts, typing indicators and presence.
 
 > **Status:** a local portfolio demonstration. It is not a production messaging service, not an end-to-end
 > encrypted messenger, and not independently certified. It needs no external accounts, paid services or
@@ -140,6 +140,13 @@ Requirements:
 - Node.js 22.12 or later (CI and the recorded results use 22.23.5)
 - PostgreSQL 15 tools on your `PATH` (`initdb`, `pg_ctl`, `psql`, `createdb`), or `PG_BIN` pointing at them
 - Google Chrome or Chromium, only for the browser workflow
+
+Get the code:
+
+```bash
+git clone https://github.com/AlexC3105/LINK.git
+cd LINK
+```
 
 Backend:
 
